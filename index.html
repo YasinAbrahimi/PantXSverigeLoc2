@@ -1,0 +1,1426 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f5b">
+<meta name="description" content="Pant & Sortera AI – scanna, panta och sortera smartare. En miljövänlig app för en grönare framtid.">
+<title>Pant & Sortera AI</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+:root {
+    --green: #087f5b;
+    --green-dark: #075b43;
+    --green-light: #e6f5ee;
+    --bg: #f5f8f6;
+    --white: #ffffff;
+    --text: #18352a;
+    --muted: #71847a;
+    --border: #e1ebe5;
+    --orange: #f59e0b;
+    --shadow: 0 8px 30px rgba(20,70,45,.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.nav {
+    max-width: 1150px;
+    margin: auto;
+    padding: 15px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 19px;
+    font-weight: 850;
+    letter-spacing: -.6px;
+}
+
+.logo-icon {
+    background: var(--green-light);
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 23px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.nav-tag {
+    font-size: 12px;
+    color: var(--green);
+    background: var(--green-light);
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-weight: 700;
+}
+
+.container {
+    max-width: 1150px;
+    padding: 25px 22px 65px;
+    margin: auto;
+}
+
+.hero {
+    background: linear-gradient(120deg,#075b43,#079568);
+    border-radius: 24px;
+    padding: 35px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero::after {
+    content: "♻";
+    position: absolute;
+    font-size: 190px;
+    right: 25px;
+    top: -50px;
+    opacity: .10;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 570px;
+}
+
+.hero small {
+    opacity: .8;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(27px,4vw,43px);
+    line-height: 1.15;
+    margin: 12px 0;
+}
+
+.hero p {
+    color: #d7f4e5;
+    font-size: 15px;
+}
+
+.hero-stat {
+    font-size: 58px;
+    position: relative;
+    z-index: 1;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 16px;
+    margin: 20px 0 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 21px;
+    border-radius: 17px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.stat-icon {
+    font-size: 24px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+.stat-value {
+    font-size: 30px;
+    font-weight: 850;
+    color: var(--green);
+    margin-top: 2px;
+}
+
+.section {
+    margin-top: 30px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    letter-spacing: -.4px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 17px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 21px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.card-description {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+.primary-btn {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 15px;
+    background: var(--green);
+    color: white;
+    font-weight: 750;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    background: var(--green-dark);
+    transform: translateY(-1px);
+}
+
+.secondary-btn {
+    background: var(--green-light);
+    color: var(--green-dark);
+    border: 1px solid #d2eade;
+    padding: 11px 14px;
+    border-radius: 11px;
+    font-weight: 700;
+}
+
+.secondary-btn:hover {
+    background: #d7eee1;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#reader {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+#reader video {
+    border-radius: 12px;
+}
+
+.result {
+    background: var(--green-light);
+    border: 1px solid #cfe9d9;
+    border-radius: 14px;
+    padding: 17px;
+    margin-top: 15px;
+    display: none;
+}
+
+.result h3 {
+    color: var(--green-dark);
+}
+
+.result p {
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.result-amount {
+    font-size: 34px;
+    font-weight: 850;
+    color: var(--green);
+    margin: 8px 0;
+}
+
+.manual-options {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.manual-options button {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    padding: 12px 6px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.manual-options button:hover {
+    border-color: var(--green);
+    background: var(--green-light);
+}
+
+input[type="text"], input[type="search"] {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: white;
+    outline: none;
+    margin-bottom: 12px;
+}
+
+input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px #087f5b18;
+}
+
+#photoVideo {
+    width: 100%;
+    border-radius: 12px;
+    background: #14251d;
+    margin-top: 12px;
+    display: none;
+}
+
+.photo-buttons {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.chip {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.chip:hover {
+    background: var(--green-light);
+    border-color: var(--green);
+}
+
+.guide-item {
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 13px;
+    margin-bottom: 10px;
+    background: white;
+}
+
+.guide-item h4 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.guide-item p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.guide-category {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green-dark);
+    border-radius: 30px;
+    padding: 4px 9px;
+    font-size: 10px;
+    font-weight: 750;
+    margin-top: 8px;
+}
+
+#stationList {
+    margin-top: 15px;
+}
+
+.station {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.station p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.station a {
+    text-decoration: none;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.message {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+    padding: 11px;
+    border-radius: 10px;
+    background: #f3f6f4;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 25px 15px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer strong {
+    color: var(--green);
+}
+
+@media(max-width:700px) {
+    .hero {
+        padding: 27px 22px;
+    }
+    .hero-stat {
+        font-size: 42px;
+    }
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .stats {
+        gap: 10px;
+    }
+    .stat-card {
+        padding: 15px;
+    }
+    .stat-value {
+        font-size: 25px;
+    }
+    .container {
+        padding: 17px 14px 45px;
+    }
+    .nav {
+        padding: 12px 14px;
+    }
+    .logo {
+        font-size: 16px;
+    }
+    .manual-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:370px) {
+    .nav-tag {
+        font-size: 10px;
+    }
+    .hero-stat {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+        <div class="logo">
+            <div class="logo-icon">♻️</div>
+            <div>Pant & <span>Sortera AI</span></div>
+        </div>
+        <div class="nav-tag">🌱 Klimat & miljö</div>
+    </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+    <div class="hero-content">
+        <small>Små handlingar. Stor förändring.</small>
+        <h1>Gör återvinning<br>enklare och smartare.</h1>
+        <p>Scanna produkter, räkna din pant och lär dig sortera rätt. Varje förpackning räknas!</p>
+    </div>
+    <div class="hero-stat">🌍</div>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-label">Din Pant-plånbok</div>
+        <div class="stat-value"><span id="money">0</span> kr</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">♻️</div>
+        <div class="stat-label">Sorterade förpackningar</div>
+        <div class="stat-value" id="count">0</div>
+    </div>
+</section>
+
+<!-- BARCODE SCANNER -->
+
+<section class="section">
+    <div class="section-heading">
+        <div>
+            <h2>📷 Scanna en produkt</h2>
+            <p>Ta reda på om förpackningen har pant.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Streckkodsläsare</h3>
+        <p class="card-description">Rikta kameran mot EAN-13 eller EAN-8 streckkoden på produkten.</p>
+
+        <button class="primary-btn" id="scanButton" onclick="startScanner()">Öppna streckkodskamera</button>
+        <button class="secondary-btn" id="stopButton" onclick="stopScanner()" style="display:none;margin-top:10px">Stäng kamera</button>
+
+        <div id="reader"></div>
+        <div id="scanMessage" class="message">Kameran öppnas när du trycker på knappen. Tillåt kameraåtkomst.</div>
+
+        <div id="barcodeResult" class="result"></div>
+    </div>
+</section>
+
+<!-- PHOTO MODE -->
+
+<section class="section">
+    <div class="section-heading">
+        <div>
+            <h2>📸 Fota flaska/burk</h2>
+            <p>Registrera pant snabbt med ett foto.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Fotoläge</h3>
+        <p class="card-description">Ta en bild och välj sedan förpackningstyp. Bilden skickas inte till någon server.</p>
+
+        <div class="photo-buttons">
+            <button class="primary-btn" style="width:auto" onclick="startPhoto()">Öppna kamera</button>
+            <button class="secondary-btn" onclick="document.getElementById('photoUpload').click()">Ladda upp foto</button>
+        </div>
+
+        <input id="photoUpload" type="file" accept="image/*" capture="environment" style="display:none" onchange="uploadedPhoto(event)">
+
+        <video id="photoVideo" autoplay playsinline></video>
+        <canvas id="photoCanvas" style="display:none"></canvas>
+
+        <div class="photo-buttons" style="margin-top:10px">
+            <button class="secondary-btn" id="takePhoto" style="display:none" onclick="takeSnapshot()">Ta foto</button>
+            <button class="secondary-btn" id="closePhoto" style="display:none" onclick="stopPhoto()">Stäng kamera</button>
+        </div>
+
+        <div id="photoPreview" style="display:none;margin-top:12px">
+            <img id="photoImage" style="width:100%;border-radius:12px" alt="Ditt foto">
+        </div>
+
+        <div class="message">Välj förpackningstyp för att registrera rätt pantvärde.</div>
+
+        <div class="manual-options">
+            <button onclick="manualPant('Burk',1)">🥫 Burk<br>1 kr</button>
+            <button onclick="manualPant('Liten PET-flaska',1)">🧴 Liten PET ≤ 1 L<br>1 kr</button>
+            <button onclick="manualPant('Stor PET-flaska',2)">🍾 Stor PET > 1 L<br>2 kr</button>
+        </div>
+    </div>
+</section>
+
+<!-- SORTING DATABASE -->
+
+<section class="section">
+    <div class="section-heading">
+        <div>
+            <h2>🔎 Sorteringsguiden</h2>
+            <p>Hitta rätt sortering för svenska förpackningar.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <input type="search" id="guideSearch" placeholder="Sök t.ex. chipspåse, kvitto eller kaviartub..." oninput="searchGuides()">
+
+        <div class="chips" id="quickChips"></div>
+
+        <div id="guideResults"></div>
+    </div>
+</section>
+
+<!-- GPS -->
+
+<section class="section">
+    <div class="section-heading">
+        <div>
+            <h2>📍 Hitta återvinning</h2>
+            <p>Hitta återvinningsstationer nära dig.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Återvinning i närheten</h3>
+        <p class="card-description">Hitta upp till fyra återvinningsplatser inom 3 km med hjälp av GPS.</p>
+
+        <button class="primary-btn" id="gpsButton" onclick="findStations()">Hitta närmaste återvinning</button>
+
+        <div id="gpsMessage" class="message">Din plats används endast för att hitta närliggande återvinningsstationer.</div>
+        <div id="stationList"></div>
+    </div>
+</section>
+
+<!-- MANUAL COUNTER -->
+
+<section class="section">
+    <div class="section-heading">
+        <div>
+            <h2>📊 Din återvinning</h2>
+            <p>Registrera förpackningar manuellt.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Registrera en förpackning</h3>
+        <p class="card-description">Har du redan sorterat något? Lägg till det här.</p>
+
+        <div class="manual-options">
+            <button onclick="manualPant('Burk',1)">🥫 Burk<br>1 kr</button>
+            <button onclick="manualPant('Liten PET',1)">🧴 Liten PET<br>1 kr</button>
+            <button onclick="manualPant('Stor PET',2)">🍾 Stor PET<br>2 kr</button>
+        </div>
+
+        <button class="secondary-btn" style="margin-top:12px;width:100%" onclick="manualSorting()">♻️ Registrera annan återvunnen förpackning</button>
+
+        <p class="message">Din statistik sparas automatiskt på den här enheten.</p>
+        <button class="secondary-btn" style="margin-top:12px;width:100%" onclick="resetStats()">Nollställ statistik</button>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <strong>Pant & Sortera AI</strong><br>
+    Skapad för en grönare framtid 🌍<br>
+    Klimat & miljö – Årets unga innovatör
+</footer>
+
+<script>
+
+// ==========================================
+// 1. LOCAL STORAGE AND STATISTICS
+// ==========================================
+
+let money = Number(localStorage.getItem("pantMoney")) || 0;
+let count = Number(localStorage.getItem("sortedCount")) || 0;
+
+function updateStats() {
+    document.getElementById("money").textContent = money;
+    document.getElementById("count").textContent = count;
+
+    localStorage.setItem("pantMoney", money);
+    localStorage.setItem("sortedCount", count);
+}
+
+function addItem(amount, name) {
+    money += amount;
+    count += 1;
+    updateStats();
+
+    showResult(
+        "Registrerat!",
+        name,
+        amount,
+        amount > 0
+            ? "Du har lagt till " + amount + " kr i din Pant-plånbok."
+            : "Förpackningen har registrerats. Ingen pant tillkommer."
+    );
+}
+
+function manualPant(name, amount) {
+    addItem(amount, name);
+}
+
+function manualSorting() {
+    addItem(0, "Återvunnen förpackning");
+}
+
+function resetStats() {
+    if (!confirm("Vill du verkligen nollställa all statistik?")) return;
+
+    money = 0;
+    count = 0;
+    updateStats();
+
+    alert("Din statistik har nollställts.");
+}
+
+function showResult(title, name, amount, description) {
+    const box = document.getElementById("barcodeResult");
+
+    box.style.display = "block";
+
+    box.innerHTML = `
+        <h3>${escapeHTML(title)}</h3>
+        <p>${escapeHTML(name)}</p>
+        <div class="result-amount">${amount} kr</div>
+        <p>${escapeHTML(description)}</p>
+    `;
+
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(c) {
+        return {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+        }[c];
+    });
+}
+
+updateStats();
+
+
+// ==========================================
+// 2. BARCODE SCANNER
+// ==========================================
+
+let scanner = null;
+let scannerRunning = false;
+
+async function startScanner() {
+    if (typeof Html5Qrcode === "undefined") {
+        document.getElementById("scanMessage").textContent =
+            "Streckkodsbiblioteket kunde inte laddas. Kontrollera internetanslutningen.";
+        return;
+    }
+
+    try {
+        document.getElementById("scanMessage").textContent =
+            "Startar kameran...";
+
+        scanner = new Html5Qrcode("reader");
+
+        await scanner.start(
+            {facingMode:"environment"},
+            {
+                fps:10,
+                qrbox:{width:250,height:130},
+                formatsToSupport:[
+                    Html5QrcodeSupportedFormats.EAN_13,
+                    Html5QrcodeSupportedFormats.EAN_8
+                ]
+            },
+            async (decodedText) => {
+                if (!scannerRunning) return;
+
+                scannerRunning = false;
+
+                await stopScanner();
+
+                document.getElementById("scanMessage").textContent =
+                    "Streckkoden hittades: " + decodedText;
+
+                lookupProduct(decodedText);
+            },
+            () => {}
+        );
+
+        scannerRunning = true;
+
+        document.getElementById("scanButton").style.display = "none";
+        document.getElementById("stopButton").style.display = "block";
+
+        document.getElementById("scanMessage").textContent =
+            "Kameran är aktiv. Rikta den mot streckkoden.";
+
+    } catch (error) {
+        scannerRunning = false;
+
+        document.getElementById("scanMessage").textContent =
+            "Kunde inte öppna kameran. Kontrollera att du har tillåtit kameraåtkomst och använder HTTPS. Du kan också kontrollera att ingen annan app använder kameran.";
+
+        document.getElementById("scanButton").style.display = "block";
+        document.getElementById("stopButton").style.display = "none";
+    }
+}
+
+async function stopScanner() {
+    if (scanner) {
+        try {
+            if (scanner.isScanning) {
+                await scanner.stop();
+            }
+            scanner.clear();
+        } catch(e) {}
+    }
+
+    scannerRunning = false;
+
+    document.getElementById("reader").innerHTML = "";
+    document.getElementById("scanButton").style.display = "block";
+    document.getElementById("stopButton").style.display = "none";
+}
+
+
+// ==========================================
+// 3. OPEN FOOD FACTS + PANT CALCULATOR
+// ==========================================
+
+async function lookupProduct(barcode) {
+    const box = document.getElementById("barcodeResult");
+
+    box.style.display = "block";
+    box.innerHTML = "<p>Hämtar produktinformation...</p>";
+
+    try {
+        const response = await fetch(
+            "https://world.openfoodfacts.org/api/v2/product/" +
+            encodeURIComponent(barcode) +
+            ".json"
+        );
+
+        if (!response.ok) throw new Error("API-fel");
+
+        const data = await response.json();
+
+        if (data.status !== 1 || !data.product) {
+            box.innerHTML = `
+                <h3>Produkten hittades inte</h3>
+                <p>Streckkoden finns inte i Open Food Facts databas.</p>
+                <p>Du kan registrera förpackningen manuellt nedan.</p>
+                ${manualButtons()}
+            `;
+            return;
+        }
+
+        const product = data.product;
+
+        const name = product.product_name_sv ||
+                     product.product_name ||
+                     "Okänd produkt";
+
+        const packaging = (
+            (product.packaging_tags || []).join(" ") + " " +
+            (product.packaging_text_sv || "") + " " +
+            (product.packaging_text || "")
+        ).toLowerCase();
+
+        const quantity = product.quantity || "";
+
+        const volumeMatch = quantity.match(
+            /(\d+(?:[.,]\d+)?)\s*(ml|cl|dl|l|liter|litre)/i
+        );
+
+        let liters = null;
+
+        if (volumeMatch) {
+            const value = Number(volumeMatch[1].replace(",","."));
+            const unit = volumeMatch[2].toLowerCase();
+
+            if (unit === "ml") liters = value / 1000;
+            else if (unit === "cl") liters = value / 100;
+            else if (unit === "dl") liters = value / 10;
+            else liters = value;
+        }
+
+        const isPET =
+            /\bpet\b/.test(packaging) ||
+            packaging.includes("polyethylene terephthalate") ||
+            packaging.includes("en:pet");
+
+        const isCan =
+            /\bcan\b/.test(packaging) ||
+            /\bcans\b/.test(packaging) ||
+            /\bmetal\b/.test(packaging) ||
+            packaging.includes("aluminium can") ||
+            packaging.includes("aluminum can") ||
+            packaging.includes("en:aluminium");
+
+        const isBottle =
+            /\bbottle\b/.test(packaging) ||
+            packaging.includes("flaska") ||
+            packaging.includes("en:bottle");
+
+        const isGlass =
+            /\bglass\b/.test(packaging) ||
+            packaging.includes("en:glass");
+
+        const hasPackaging =
+            packaging.trim().length > 0;
+
+        let pant = 0;
+        let description = "";
+        let certainty = "";
+
+        if (isCan && !isGlass) {
+            pant = 1;
+            description = "Metallburk – svensk pant 1 kr.";
+            certainty = "Burk identifierad i produktinformationen.";
+        }
+        else if (isPET && (isBottle || packaging.includes("pet bottle"))) {
+            if (liters === null) {
+                description = "PET-flaska identifierad, men volymen saknas. Välj rätt storlek.";
+                certainty = "Kontrollera volymen på förpackningen.";
+            } else {
+                pant = liters > 1 ? 2 : 1;
+                description = "PET-flaska med volym " + liters +
+                    " liter. Pant enligt storlek.";
+                certainty = "Volymen har hämtats från produktinformationen.";
+            }
+        }
+        else if (isGlass) {
+            description = "Glasförpackning – lämnas till glasåtervinning om den inte har ett särskilt pantsystem.";
+            certainty = "Glas är inte en vanlig Returpack-förpackning.";
+        }
+        else if (hasPackaging) {
+            description = "Ingen identifierad svensk Returpack-förpackning. Kontrollera material och eventuell pantmärkning.";
+            certainty = "Produktinformationen anger annan förpackning.";
+        }
+        else {
+            description = "Förpackningsinformationen saknas. Välj förpackningstyp manuellt.";
+            certainty = "Open Food Facts saknar tillräcklig förpackningsinformation.";
+        }
+
+        box.innerHTML = `
+            <h3>${escapeHTML(name)}</h3>
+            <p>Streckkod: ${escapeHTML(barcode)}</p>
+            <p>Förpackning: ${escapeHTML(product.packaging_text_sv || product.packaging_text || "Information saknas")}</p>
+            <p>Volym: ${escapeHTML(quantity || "Okänd")}</p>
+            <div class="result-amount">${pant} kr</div>
+            <p>${escapeHTML(description)}</p>
+            <p><strong>${escapeHTML(certainty)}</strong></p>
+            ${manualButtons()}
+            <button class="primary-btn" style="margin-top:12px" onclick="confirmProduct('${pant}','${escapeHTML(name).replace(/'/g,"")}')">
+                Registrera ${pant} kr
+            </button>
+        `;
+
+    } catch(error) {
+        box.innerHTML = `
+            <h3>Kunde inte hämta produkten</h3>
+            <p>Kontrollera internetanslutningen och försök igen.</p>
+            ${manualButtons()}
+        `;
+    }
+}
+
+function manualButtons() {
+    return `
+        <p style="margin-top:12px"><strong>Välj förpackning manuellt:</strong></p>
+        <div class="manual-options">
+            <button onclick="manualPant('Burk',1)">Burk<br>1 kr</button>
+            <button onclick="manualPant('Liten PET',1)">Liten PET<br>1 kr</button>
+            <button onclick="manualPant('Stor PET',2)">Stor PET<br>2 kr</button>
+            <button onclick="manualPant('Ej pant',0)">Ej pant<br>0 kr</button>
+        </div>
+    `;
+}
+
+function confirmProduct(amount, name) {
+    addItem(Number(amount), name);
+}
+
+
+// ==========================================
+// 4. PHOTO SNAPSHOT MODE
+// ==========================================
+
+let photoStream = null;
+
+async function startPhoto() {
+    try {
+        photoStream = await navigator.mediaDevices.getUserMedia({
+            video:{facingMode:"environment"},
+            audio:false
+        });
+
+        const video = document.getElementById("photoVideo");
+
+        video.srcObject = photoStream;
+        video.style.display = "block";
+
+        document.getElementById("takePhoto").style.display = "block";
+        document.getElementById("closePhoto").style.display = "block";
+
+        await video.play();
+
+    } catch(error) {
+        alert("Kameran kunde inte öppnas. Kontrollera kameraåtkomsten och att webbplatsen använder HTTPS.");
+    }
+}
+
+function stopPhoto() {
+    if (photoStream) {
+        photoStream.getTracks().forEach(track => track.stop());
+        photoStream = null;
+    }
+
+    document.getElementById("photoVideo").style.display = "none";
+    document.getElementById("takePhoto").style.display = "none";
+    document.getElementById("closePhoto").style.display = "none";
+}
+
+function takeSnapshot() {
+    const video = document.getElementById("photoVideo");
+    const canvas = document.getElementById("photoCanvas");
+
+    if (!video.videoWidth) return;
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const context = canvas.getContext("2d");
+    context.drawImage(video,0,0);
+
+    document.getElementById("photoImage").src =
+        canvas.toDataURL("image/jpeg",.85);
+
+    document.getElementById("photoPreview").style.display = "block";
+
+    stopPhoto();
+}
+
+function uploadedPhoto(event) {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        document.getElementById("photoImage").src = e.target.result;
+        document.getElementById("photoPreview").style.display = "block";
+    };
+
+    reader.readAsDataURL(file);
+}
+
+
+// ==========================================
+// 5. SWEDISH PACKAGING DATABASE
+// ==========================================
+
+const guides = [
+    {
+        name:"Kaviartub",
+        category:"Metallförpackning",
+        info:"Töm tuben ordentligt. Sortera tuben som metallförpackning. Om korken är av plast kan den sorteras separat som plastförpackning."
+    },
+    {
+        name:"Mjölkpaket med plastkork",
+        category:"Pappersförpackning",
+        info:"Töm paketet. Skruva gärna av plastkorken och sortera den som plastförpackning. Själva kartongen sorteras som pappersförpackning."
+    },
+    {
+        name:"Chipspåse",
+        category:"Plastförpackning",
+        info:"En vanlig tom chipspåse sorteras normalt som plastförpackning. Följ kommunens lokala sorteringsanvisningar."
+    },
+    {
+        name:"Värmeljus",
+        category:"Metallförpackning / Metallinsamling",
+        info:"Ta loss vekeshållaren från aluminiumkoppen. Aluminiumkoppen sorteras som metallförpackning. Vekeshållaren lämnas enligt kommunens anvisningar, ofta på återvinningscentralen."
+    },
+    {
+        name:"Snusdosa",
+        category:"Plastförpackning",
+        info:"Töm dosan. Plastdosan sorteras som plastförpackning. Eventuella metalldelar sorteras separat."
+    },
+    {
+        name:"Pizzakartong",
+        category:"Pappersförpackning",
+        info:"Sortera den som pappersförpackning. En tom kartong kan återvinnas. Mycket matrester kan göra att delar behöver sorteras som restavfall."
+    },
+    {
+        name:"Laddsladd",
+        category:"Elektronik / ÅVC",
+        info:"Laddsladdar är elavfall eftersom de innehåller material som ska tas om hand separat. Lämna på återvinningscentral eller insamlingsplats för småelektronik."
+    },
+    {
+        name:"Kvitto",
+        category:"Restavfall",
+        info:"Termokvitton ska normalt slängas i restavfall, inte i pappersåtervinningen."
+    },
+    {
+        name:"Aluminiumfolie",
+        category:"Metallförpackning",
+        info:"Ren eller någorlunda tömd aluminiumfolie sorteras som metallförpackning. Större metallföremål lämnas på ÅVC."
+    },
+    {
+        name:"Tandkrämstub",
+        category:"Plast- eller metallförpackning",
+        info:"Kontrollera materialet. Plasttuber sorteras som plastförpackning och metalltuber som metallförpackning. Separera korken om den enkelt går att ta loss."
+    },
+    {
+        name:"Glassförpackning",
+        category:"Pappersförpackning",
+        info:"Pappersförpackningen sorteras som pappersförpackning. Plastlock och plastinnerdelar sorteras som plastförpackning."
+    },
+    {
+        name:"Yoghurtburk",
+        category:"Plastförpackning",
+        info:"Töm och skölj vid behov. Plastburken sorteras som plastförpackning. Ett separat lock kan sorteras för sig."
+    },
+    {
+        name:"Konservburk",
+        category:"Metallförpackning",
+        info:"Töm burken. Den sorteras som metallförpackning. Eventuella lösa plastdelar sorteras separat."
+    },
+    {
+        name:"Glasflaska",
+        category:"Glasförpackning",
+        info:"Flaskor utan pant sorteras som glasförpackning. Ta av korken och sortera den efter material. Färgat och ofärgat glas sorteras separat."
+    },
+    {
+        name:"Plastflaska utan pant",
+        category:"Plastförpackning",
+        info:"Om flaskan saknar Returpack-pant sorteras den som plastförpackning. Töm flaskan först."
+    },
+    {
+        name:"Äggkartong",
+        category:"Pappersförpackning",
+        info:"Pappersbaserade äggkartonger sorteras som pappersförpackning. Plastkartonger sorteras som plastförpackning."
+    },
+    {
+        name:"Mjölpåse",
+        category:"Pappersförpackning",
+        info:"En papperspåse sorteras som pappersförpackning. Ta bort eventuella lösa plastdelar om de enkelt kan separeras."
+    },
+    {
+        name:"Batteri",
+        category:"Batteriinsamling",
+        info:"Lämna batterier i särskilda batteriholkar eller på återvinningscentral. De ska inte slängas i vanliga sopor."
+    },
+    {
+        name:"Trasig tallrik",
+        category:"Restavfall / ÅVC",
+        info:"Porslin är inte glasförpackning. Mindre mängder sorteras normalt som restavfall enligt kommunens regler. Större mängder lämnas på ÅVC."
+    },
+    {
+        name:"Trasig mobiltelefon",
+        category:"Elavfall / ÅVC",
+        info:"Mobiltelefoner är elavfall. Lämna dem till elektronikinsamling eller återvinningscentral. Batteriet ska hanteras separat om det kan tas ut säkert."
+    },
+    {
+        name:"Plastfolie",
+        category:"Plastförpackning",
+        info:"Ren och tömd plastfolie som använts som förpackning sorteras som plastförpackning."
+    },
+    {
+        name:"Frigolitförpackning",
+        category:"Plastförpackning",
+        info:"Frigolit som är en förpackning sorteras som plastförpackning. Större mängder kan lämnas på ÅVC."
+    },
+    {
+        name:"Sprayburk",
+        category:"Farligt avfall / Metall",
+        info:"En helt tom sprayburk kan sorteras som metallförpackning. Sprayburkar med innehåll eller farliga rester lämnas som farligt avfall enligt kommunens regler."
+    },
+    {
+        name:"Leksak med batterier",
+        category:"Elavfall / ÅVC",
+        info:"Leksaker med elektronik lämnas som elavfall. Ta ut lösa batterier och lämna dem till batteriinsamling."
+    }
+];
+
+const quickItems = [
+    "Kaviartub",
+    "Mjölkpaket med plastkork",
+    "Chipspåse",
+    "Värmeljus",
+    "Snusdosa",
+    "Pizzakartong",
+    "Laddsladd",
+    "Kvitto",
+    "Aluminiumfolie"
+];
+
+function renderChips() {
+    document.getElementById("quickChips").innerHTML =
+        quickItems.map(item =>
+            `<button class="chip" onclick="selectGuide('${escapeHTML(item)}')">${escapeHTML(item)}</button>`
+        ).join("");
+}
+
+function selectGuide(name) {
+    document.getElementById("guideSearch").value = name;
+    searchGuides();
+}
+
+function searchGuides() {
+    const query = document.getElementById("guideSearch").value
+        .toLowerCase().trim();
+
+    const results = guides.filter(item =>
+        item.name.toLowerCase().includes(query) ||
+        item.category.toLowerCase().includes(query) ||
+        item.info.toLowerCase().includes(query)
+    );
+
+    const container = document.getElementById("guideResults");
+
+    if (!results.length) {
+        container.innerHTML =
+            '<div class="message">Ingen träff hittades. Försök med ett annat sökord.</div>';
+        return;
+    }
+
+    container.innerHTML = results.map(item => `
+        <div class="guide-item">
+            <h4>${escapeHTML(item.name)}</h4>
+            <p>${escapeHTML(item.info)}</p>
+            <span class="guide-category">${escapeHTML(item.category)}</span>
+        </div>
+    `).join("");
+}
+
+renderChips();
+searchGuides();
+
+
+// ==========================================
+// 6. GPS + OPENSTREETMAP OVERPASS API
+// ==========================================
+
+async function findStations() {
+    const message = document.getElementById("gpsMessage");
+    const list = document.getElementById("stationList");
+    const button = document.getElementById("gpsButton");
+
+    if (!navigator.geolocation) {
+        message.textContent =
+            "Din webbläsare stöder inte GPS-positionering.";
+        return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Hämtar din position...";
+    list.innerHTML = "";
+
+    navigator.geolocation.getCurrentPosition(
+        async position => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            message.textContent =
+                "Söker efter återvinningsstationer inom 3 km...";
+
+            const query = `
+                [out:json][timeout:25];
+                (
+                    node["amenity"="recycling"](around:3000,${lat},${lon});
+                    way["amenity"="recycling"](around:3000,${lat},${lon});
+                );
+                out center;
+            `;
+
+            try {
+                const response = await fetch(
+                    "https://overpass-api.de/api/interpreter",
+                    {
+                        method:"POST",
+                        body:query,
+                        headers:{
+                            "Content-Type":"text/plain"
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Overpass API-fel");
+                }
+
+                const data = await response.json();
+
+                const stations = data.elements.map(item => {
+                    const stationLat = item.lat ?? item.center?.lat;
+                    const stationLon = item.lon ?? item.center?.lon;
+
+                    if (stationLat == null || stationLon == null) {
+                        return null;
+                    }
+
+                    return {
+                        name:item.tags?.name ||
+                             item.tags?.operator ||
+                             "Återvinningsstation",
+                        lat:stationLat,
+                        lon:stationLon,
+                        distance:distanceMeters(
+                            lat,lon,stationLat,stationLon
+                        ),
+                        tags:item.tags || {}
+                    };
+                }).filter(Boolean);
+
+                stations.sort((a,b) => a.distance - b.distance);
+
+                const closest = stations.slice(0,4);
+
+                if (!closest.length) {
+                    message.textContent =
+                        "Inga registrerade återvinningsstationer hittades inom 3 km. Försök senare eller kontrollera kommunens återvinningskarta.";
+                    return;
+                }
+
+                message.textContent =
+                    "Hittade " + closest.length + " närliggande platser.";
+
+                list.innerHTML = closest.map(station => {
+                    const mapsUrl =
+                        "https://www.google.com/maps/dir/?api=1&origin=" +
+                        encodeURIComponent(lat + "," + lon) +
+                        "&destination=" +
+                        encodeURIComponent(station.lat + "," + station.lon) +
+                        "&travelmode=walking";
+
+                    return `
+                        <div class="station">
+                            <div>
+                                <strong>${escapeHTML(station.name)}</strong>
+                                <p>${Math.round(station.distance)} meter bort</p>
+                            </div>
+                            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer">
+                                Gå hit ↗
+                            </a>
+                        </div>
+                    `;
+                }).join("");
+
+            } catch(error) {
+                message.textContent =
+                    "Kunde inte hämta återvinningsstationerna. Kontrollera internetanslutningen och försök igen.";
+            }
+
+            finally {
+                button.disabled = false;
+            }
+        },
+
+        error => {
+            button.disabled = false;
+
+            if (error.code === 1) {
+                message.textContent =
+                    "Du nekade platsåtkomst. Tillåt GPS i webbläsarens inställningar för att hitta stationer.";
+            }
+            else if (error.code === 2) {
+                message.textContent =
+                    "Din position kunde inte hittas. Kontrollera GPS-inställningarna.";
+            }
+            else {
+                message.textContent =
+                    "Det tog för lång tid att hitta din position. Försök igen.";
+            }
+        },
+
+        {
+            enableHighAccuracy:true,
+            timeout:15000,
+            maximumAge:60000
+        }
+    );
+}
+
+function distanceMeters(lat1,lon1,lat2,lon2) {
+    const R = 6371000;
+
+    const rad = value => value * Math.PI / 180;
+
+    const dLat = rad(lat2-lat1);
+    const dLon = rad(lon2-lon1);
+
+    const a =
+        Math.sin(dLat/2)**2 +
+        Math.cos(rad(lat1)) *
+        Math.cos(rad(lat2)) *
+        Math.sin(dLon/2)**2;
+
+    return R * 2 * Math.atan2(
+        Math.sqrt(a),
+        Math.sqrt(1-a)
+    );
+}
+
+</script>
+
+</body>
+</html>
